@@ -1,0 +1,26 @@
+name: mac-make-test
+on: push
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: /usr/bin/make --version
+      - name: Test migrate targets with a fake flask
+        run: |
+          mkdir -p venv/bin stub
+          echo 'export PATH="$PWD/stub:$PATH"' > venv/bin/activate
+          printf '#!/bin/sh\necho "RESULT app=$FLASK_APP args=$*"\n' > stub/flask
+          chmod +x stub/flask
+
+          for action in upgrade downgrade; do
+            /usr/bin/make migrate-$action | tee out.txt
+            grep "RESULT app=.*cre.py args=db $action" out.txt
+          done
+
+          rm -rf venv
+          export PATH="$PWD/stub:$PATH"
+          for action in upgrade downgrade; do
+            /usr/bin/make migrate-$action | tee out.txt
+            grep "RESULT app=.*cre.py args=db $action" out.txt
+          done
