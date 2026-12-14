@@ -24,3 +24,4 @@ jobs:
             /usr/bin/make migrate-$action | tee out.txt
             grep "RESULT app=.*cre.py args=db $action" out.txt
           done
+# run again 
