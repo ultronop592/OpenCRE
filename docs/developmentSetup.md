@@ -112,6 +112,8 @@ make test
 make e2e
 ```
 
+> **Note:** On macOS, Homebrew installs GNU Make as `gmake`, so macOS users should run `gmake e2e`.
+
 A working setup should finish without a test failure and should make the local application available at `http://localhost:5000`.
 
 ### Import the database
